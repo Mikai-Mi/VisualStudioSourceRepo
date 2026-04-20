@@ -1,11 +1,13 @@
-﻿  BankAccount_UnitTest.cpp
-C:\Users\biala\source\repos\BankAccount\BankAccount_UnitTest\BankAccount_UnitTest.cpp(14,69): warning C4305: 'argument': truncation from 'double' to 'float'
-  (compiling source file '/BankAccount_UnitTest.cpp')
+﻿  pch.cpp
+  BankAccount_UnitTest.cpp
+H:\VisualStudioSourceRepo\BankAccount\BankAccount_UnitTest\BankAccount_UnitTest.cpp(14,69): warning C4305: "argument": obcięcie z "double" do "float"
+  (kompilowanie pliku źródłowego „/BankAccount_UnitTest.cpp”)
   
-C:\Users\biala\source\repos\BankAccount\BankAccount_UnitTest\BankAccount_UnitTest.cpp(24,71): warning C4305: 'argument': truncation from 'double' to 'float'
-  (compiling source file '/BankAccount_UnitTest.cpp')
+H:\VisualStudioSourceRepo\BankAccount\BankAccount_UnitTest\BankAccount_UnitTest.cpp(24,71): warning C4305: "argument": obcięcie z "double" do "float"
+  (kompilowanie pliku źródłowego „/BankAccount_UnitTest.cpp”)
   
-C:\Users\biala\source\repos\BankAccount\BankAccount_UnitTest\BankAccount_UnitTest.cpp(25,69): warning C4305: 'argument': truncation from 'double' to 'float'
-  (compiling source file '/BankAccount_UnitTest.cpp')
+H:\VisualStudioSourceRepo\BankAccount\BankAccount_UnitTest\BankAccount_UnitTest.cpp(25,69): warning C4305: "argument": obcięcie z "double" do "float"
+  (kompilowanie pliku źródłowego „/BankAccount_UnitTest.cpp”)
   
-  BankAccount_UnitTest.vcxproj -> C:\Users\biala\source\repos\BankAccount\x64\Debug\BankAccount_UnitTest.dll
+     Trwa tworzenie biblioteki H:\VisualStudioSourceRepo\BankAccount\x64\Debug\BankAccount_UnitTest.lib i obiektu H:\VisualStudioSourceRepo\BankAccount\x64\Debug\BankAccount_UnitTest.exp
+  BankAccount_UnitTest.vcxproj -> H:\VisualStudioSourceRepo\BankAccount\x64\Debug\BankAccount_UnitTest.dll

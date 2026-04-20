@@ -1,6 +1,7 @@
 #include <iostream>
 #include <map>
 #include <string>
+#include <vector>
 
 class SCI {
 public:
@@ -24,19 +25,22 @@ private:
     static std::map<std::string, BankAccount*> account_list;
     std::string owner;
     std::string account_nr;
+    std::vector <std::string> history;
     float balance;
 public:
     void Wyplac(float sum) { 
-        if (sum > 0) {
+        if (sum > 0 && sum <= this->balance) {
             this->balance -= sum;
+            this->history.push_back("Wyplata: " + std::to_string(sum));
         }
         else {
-            std::cout << "Enter valid sum of money" << std::endl;
+            std::cout << "Enter valid sum of money or charge account" << std::endl;
         }
     }
     void Wplac(float sum) {
         if (sum > 0) {
             this->balance += sum;
+            this->history.push_back("Wplata: " + std::to_string(sum));
         }
         else {
             std::cout << "Enter valid sum of money" << std::endl;
@@ -44,16 +48,25 @@ public:
     }
     float checkBalance() const { return this->balance; }
     void Przelej(float sum, std::string recepient_nr) {
-        if (sum > 0) {
+        if (sum > 0 && sum <= this->balance) {
             std::cout << "Sender before: " << this->balance << std::endl;
             std::cout << "Recepient before: " << account_list.at(recepient_nr)->balance << std::endl;
             this->balance -= sum;
             account_list.at(recepient_nr)->balance += sum;
             std::cout << "Sender after: " << this->balance << std::endl;
             std::cout << "Recepient after: " << account_list.at(recepient_nr)->balance << std::endl;
+            this->history.push_back("Przelew: " + std::to_string(sum));
+            account_list.at(recepient_nr)->history.push_back("Otrzymany przelew: " + std::to_string(sum));
         }
         else {
-            std::cout << "Enter valid sum of money" << std::endl;
+            std::cout << "Enter valid sum of money or charge account" << std::endl;
+        }
+    }
+    void wyswietl_info() {
+        std::cout << "Balance: " << this->balance << std::endl;
+        std::cout << "History: " << std::endl;
+        for (std::string line : this->history) {
+            std::cout << line << std::endl;
         }
     }
     BankAccount() {
@@ -86,4 +99,9 @@ int main()
     BankAccount user6("Ashley Graham", "34753952398805916080887183", 7469.9f);
 
     user5.Przelej(3000.7f, "34753952398805916080887183");
+
+    user5.Wyplac(-500);
+
+    user5.wyswietl_info();
+    user6.wyswietl_info();
 }
